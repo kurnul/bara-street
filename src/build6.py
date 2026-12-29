@@ -151,3 +151,10 @@ r("['No market maker','Every trade pays a small creator fee to the dev wallet. T
 r("['Seniority counts','Your pull weighs coins held times hours held. Someone who bought a minute ago has almost no say.'","['You pull a lever','Hold a button to lock in your vote. It weighs your coins times the hours you have held them, so someone who bought a minute ago has almost no say. The bots will try to swing it.'")
 r("['The top lever takes it all','When the bell rings, the dev wallet sends the whole tank to one place: Burn, Pay, Dip or Give.'","['The bell rings','The top lever wins the whole tank. Burn destroys coins, Pay goes to holders, Dip buys when it is red, Give goes to charity. The dev wallet carries it out and a new round starts.'")
 open('public/index.html','w').write(s)
+# ---------- Buy BARA ST: on as soon as there is an address
+s=open('public/index.html').read()
+r("CONFIG.buy||(LIVE&&!TEST&&CA?","CONFIG.buy||(!TEST&&CA?")
+r("$('buy').textContent=go.includes('pump.fun')?'Buy on pump.fun':'Buy';","$('buy').textContent='Buy BARA ST';")
+r('rel="noopener" hidden>Buy</a>','rel="noopener" hidden>Buy<span>&nbsp;BARA ST</span></a>')
+r("#buyT{background:var(--mood);color:var(--bg)}","#buy,#buyT{background:var(--mood);color:var(--bg)}@media(min-width:701px) and (max-width:1180px){#buyT span{display:none}}@media(max-width:400px){#buyT span{display:none}}#top .r .pill,#eq,#eq i{flex:none}")
+open('public/index.html','w').write(s)
