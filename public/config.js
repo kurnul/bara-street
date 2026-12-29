@@ -4,7 +4,7 @@ const CONFIG = {
   ticker: '',             // set at launch
   released: false,        // THE LAUNCH SWITCH. true turns off the demo numbers and starts live data
   ca: 'BarayFPwBd4v9L7ja7BJjLH9q5ohuGQC6FJLQSVhsauC', // pump.fun contract address
-  testCa: '',             // put any pump.fun coin's address here to try the live data at /?test
+  testCa: 'parkt3tyLFdYYCNVvAYQRJ8gBgpkoykVsEq1xBmWuco',             // put any pump.fun coin's address here to try the live data at /?test
   buy: '',                // only for a custom buy link. Empty: the Buy buttons open this coin's own pump.fun page
   x: '',                  // X profile link
   feeWallet: '',          // public address that collects the creator fees. Empty: read from the coin itself
