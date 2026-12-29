@@ -99,3 +99,43 @@ r('<title>Bara Street</title>',f'''<title>Bara Street</title>
 <meta property="og:type" content="website"><meta property="og:url" content="https://barastreet.fun/">
 <meta property="og:image" content="https://barastreet.fun/og.png"><meta name="twitter:card" content="summary_large_image">''')
 open('public/index.html','w').write(s)
+# ---------- no 3D on this device: show the sign portrait; menu brackets stay on one line
+s=open('public/index.html').read()
+r("}catch(err){console.error(err);room=null;}","}catch(err){console.error(err);room=null;const f=new Image();f.className='flat';f.alt='A capybara in a suit behind the Bara St sign';f.src=ICO[0];$('s-home').insertBefore(f,$('tags'));$('tags').style.display='none'}")
+r(".s3{position:absolute;inset:0;overflow:hidden}",".flat{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);width:min(42%,350px);image-rendering:pixelated}#nav a{white-space:nowrap}.s3{position:absolute;inset:0;overflow:hidden}")
+open('public/index.html','w').write(s)
+# ---------- the bots: named, labelled, and pushy. Buy button and address as soon as config has them
+s=open('public/index.html').read()
+r('<p id="prac" hidden>Practice votes. Wallet voting isn\'t open yet.</p>','')
+r('<div id="ctl"><div class="t">','<div id="ctl"><p id="prac" role="status"></p><div class="t">')
+r("#ctl.in>:not(#ticket){display:none}","#ctl.in>:not(#ticket):not(#prac){display:none}")
+r("$('prac').hidden=false;","")
+r("const chatter=()=>{","""const BOTS=[['Burnadette',0],['Match Stick',0],['Penny Payout',1],['Uncle Dividend',1],['Dip Van Winkle',2],['Guac',2],['Saint Bernard',3],['Tip Jar',3],['Coinflip Carl',-1],['Contrary Mary',-2],['Copycat Pat',-3]];
+let botT=6,botN='',botS=0;const idleBots=`${LIVE?'Practice':'Demo'} votes. The other voters are bots.`;$('prac').textContent=idleBots;
+const botPull=()=>{const s=share(),o=[0,1,2,3].sort((a,b)=>s[b]-s[a]);let b;do b=pick(BOTS);while(b[0]===botN);botN=b[0];
+ const i=b[1]>=0?b[1]:b[1]===-1?R()*4|0:b[1]===-2?o[3]:o[0],want=clamp(s[i]+rnd(6,left<20?24:15),0,72);
+ for(let k=0;k<500&&share()[i]<want;k++){const w=R()*N|0;if(w!==YOU)vote(w,i)}
+ const up=share()[i]-s[i];if(up<1)return;const p=$('prac');p.textContent=`${b[0]} the bot piles on ${L[i].n}, up ${up.toFixed(0)}%`;p.style.background=L[i].c;botS=now;
+ if(seen($('hero'))){clunk();for(let n=0;n<9;n++)later(n*30,()=>add('txt',innerWidth/2+rnd(-150,150),innerHeight*.72,rnd(-1,1),rnd(-7,-4),{c:L[i].c,q:L[i].g,s:rnd(10,16),d:.03}))}};
+const bots=dt=>{if(phase!=='open')return;if(botS&&now-botS>4.5){botS=0;$('prac').textContent=idleBots;$('prac').style.background=''}botT-=dt;if(botT<0){botT=left<20?rnd(3,5.5):rnd(7,13);botPull()}};
+const chatter=()=>{""")
+r("holding();speech(dt);","holding();speech(dt);bots(dt);")
+r('<button id="conn" class="pill">','<a id="buyT" class="pill" target="_blank" rel="noopener" hidden>Buy</a><button id="conn" class="pill">')
+r(".flat{position:absolute;","#buyT{background:var(--mood);color:var(--bg)}@media(max-width:700px){.buy #sndt{display:none}.buy .r .pill{padding:0 10px}}.flat{position:absolute;")
+r("if(LIVE&&!TEST&&CA){$('buy').hidden=false;$('buy').href='https://pump.fun/coin/'+CA}","{const go=CONFIG.buy||(LIVE&&!TEST&&CA?'https://pump.fun/coin/'+CA:'');if(/^https:\\/\\//.test(go)){for(const i of['buy','buyT']){$(i).hidden=false;$(i).href=go}$('buy').textContent=go.includes('pump.fun')?'Buy on pump.fun':'Buy';root.classList.add('buy')}if(CA){$('hero').after($('caB').closest('.hd'));if(!LIVE)$('foot').textContent='The numbers and votes here are a demo until launch, with made-up wallets, bots and fake SOL. Crypto tokens are high risk and you can lose everything you put in.'}}")
+r("The levers are practice: wallet voting is not open yet, so votes don't move any money.","The levers are practice and the other voters are bots: wallet voting is not open yet, so votes don't move any money.")
+open('public/index.html','w').write(s)
+# ---------- the dev wallet does the work, the votes tell it what to do
+s=open('public/index.html').read()
+r("A trading firm usually does this. Here it's the holders. Your pull weighs","The dev wallet holds the fees. The votes tell it what to do with them. Your pull weighs")
+r("<p>What the desk has to work with. Fees collect here until the bell, then the winning lever empties it.</p>","<p id=\"tankp\">The fees in the dev wallet. They pile up until the bell, then the dev wallet does whatever the top lever says.</p>")
+r("Every holder works here","The dev wallet holds the fees")
+r("'Every bell prints a receipt','Click the room","'The votes give it orders','Click the room")
+r("The holders run this desk. I run the holders.","The dev wallet does the work. {click} The votes do the bossing.")
+r("A trading firm usually runs a coin\\'s desk. Here the holders do. Every trade pays a small creator fee into one tank.","Every trade pays a small creator fee to the dev wallet. The votes decide what that wallet does with it.")
+r("When the bell rings, the whole tank goes to one place:","When the bell rings, the dev wallet sends the whole tank to one place:")
+r("SOL a day for holders to steer.","SOL a day for the votes to steer.")
+r("so votes don't move any money.","so votes don't move the dev wallet's fees yet.")
+r("$('demoB').hidden=$('pick').hidden=true;","$('demoB').hidden=$('pick').hidden=true;$('tankp').textContent=\"Creator fees waiting right now, read from the chain. The practice votes don't move them yet.\";")
+r("p.textContent=`${b[0]} the bot piles on ${L[i].n}, up ${up.toFixed(0)}%`","p.textContent=`${b[0]} (bot): ${L[i].n} +${up.toFixed(0)}%`")
+open('public/index.html','w').write(s)
