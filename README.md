@@ -1,6 +1,6 @@
 # Bara Street
 
-A capybara trading firm staffed by holders. Four levers, one capybara, rounds of 2 minutes.
+The dev wallet holds the fees, the votes tell it what to do. Four levers, one capybara, rounds of 2 minutes.
 
 - `public/config.js` holds everything to change at launch: `ca`, the `released` switch, `ticker`, `x`.
 - `public/index.html` is the whole site.
