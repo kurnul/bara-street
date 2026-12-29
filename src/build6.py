@@ -158,3 +158,10 @@ r("$('buy').textContent=go.includes('pump.fun')?'Buy on pump.fun':'Buy';","$('bu
 r('rel="noopener" hidden>Buy</a>','rel="noopener" hidden>Buy<span>&nbsp;BARA ST</span></a>')
 r("#buyT{background:var(--mood);color:var(--bg)}","#buy,#buyT{background:var(--mood);color:var(--bg)}@media(min-width:701px) and (max-width:1180px){#buyT span{display:none}}@media(max-width:400px){#buyT span{display:none}}@media(max-width:700px){#top .r .pill,#eq,#eq i{flex:none}}")
 open('public/index.html','w').write(s)
+# ---------- contract address, top right, tap to copy
+s=open('public/index.html').read()
+r('<button id="snd" class="pill"','<button id="snd" class="pill" title="Music and sound" aria-label="Music and sound"')
+r('<a id="buyT" class="pill"','<button id="caT" class="pill" hidden><b>CA</b><span></span></button><a id="buyT" class="pill"')
+r("if(CA){$('hero').after(","if(CA){const t=$('caT'),q=t.lastChild,w=CA.slice(0,5)+'…'+CA.slice(-4);t.hidden=false;t.title=CA;t.setAttribute('aria-label','Copy the contract address '+CA);q.textContent=w;t.onclick=async()=>{await $('caB').onclick();q.textContent='Copied';t.classList.add('ok');clearTimeout(t.z);t.z=setTimeout(()=>{q.textContent=w;t.classList.remove('ok')},1600)};$('hero').after(")
+r("#buy,#buyT{background:","#caT{gap:8px;outline:1px dashed var(--mood);outline-offset:-1px}#caT b{color:var(--mood)}#caT span{min-width:10ch;text-align:left}#caT.ok{background:var(--ink);color:var(--bg)}#caT.ok b{color:var(--bg)}.buy #sndt{display:none}.buy #top .r .pill{padding:0 12px;flex:none}.buy #eq,.buy #eq i{flex:none}.buy header{gap:12px}@media(min-width:901px){.buy #nav{gap:0}}@media(min-width:901px) and (max-width:1180px){.buy #nav a{padding-left:0;padding-right:0}.buy #top .r{gap:6px!important}.buy #top .r .pill{padding:0 9px}}@media(max-width:700px){#caT span{display:none}.buy #top .r .pill{padding:0 9px}.buy #top .r{gap:6px!important}}#buy,#buyT{background:")
+open('public/index.html','w').write(s)
