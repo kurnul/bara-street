@@ -165,3 +165,9 @@ r('<a id="buyT" class="pill"','<button id="caT" class="pill" hidden><b>CA</b><sp
 r("if(CA){$('hero').after(","if(CA){const t=$('caT'),q=t.lastChild,w=CA.slice(0,5)+'…'+CA.slice(-4);t.hidden=false;t.title=CA;t.setAttribute('aria-label','Copy the contract address '+CA);q.textContent=w;t.onclick=async()=>{await $('caB').onclick();q.textContent='Copied';t.classList.add('ok');clearTimeout(t.z);t.z=setTimeout(()=>{q.textContent=w;t.classList.remove('ok')},1600)};$('hero').after(")
 r("#buy,#buyT{background:","#caT{gap:8px;outline:1px dashed var(--mood);outline-offset:-1px}#caT b{color:var(--mood)}#caT span{min-width:10ch;text-align:left}#caT.ok{background:var(--ink);color:var(--bg)}#caT.ok b{color:var(--bg)}.buy #sndt{display:none}.buy #top .r .pill{padding:0 12px;flex:none}.buy #eq,.buy #eq i{flex:none}.buy header{gap:12px}@media(min-width:901px){.buy #nav{gap:0}}@media(min-width:901px) and (max-width:1180px){.buy #nav a{padding-left:0;padding-right:0}.buy #top .r{gap:6px!important}.buy #top .r .pill{padding:0 9px}}@media(max-width:700px){#caT span{display:none}.buy #top .r .pill{padding:0 9px}.buy #top .r{gap:6px!important}}#buy,#buyT{background:")
 open('public/index.html','w').write(s)
+# ---------- no holder list yet: say so, instead of "Reading" forever
+s=open('public/index.html').read()
+r("every(async()=>{const j=await getJ(CONFIG.holdersApi+qs);","every(async()=>{let j;try{j=await getJ(CONFIG.holdersApi+qs)}catch(e){if((M.hf=(M.hf||0)+1)===2){listing();market()}throw e}")
+r("'Not in the top 100 holders.':'Reading the holders.'","'Not in the top 100 holders.':M.hf>1?\"The holder list isn't connected yet. Price and fees still are.\":'Reading the holders.'")
+r("M.count?M.count.toLocaleString('en-US'):'Reading'","M.count?M.count.toLocaleString('en-US'):M.hf>1?'Soon':'Reading'")
+open('public/index.html','w').write(s)
